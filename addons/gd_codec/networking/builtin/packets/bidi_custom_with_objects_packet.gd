@@ -9,7 +9,6 @@ static var CODEC : PacketCodec = PacketCodec.new(
 )
 ## Custom data recieved or sent from the peer
 var data : Variant = null
-
 ## Creates a [BiDiCustomWithObjectsPacket] from custom data
 func _init(p_data:Variant) -> void:
 	self.data = p_data

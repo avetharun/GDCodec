@@ -66,6 +66,7 @@ func _on_peer_packet(sender_peer_id: int, packet_data: PackedByteArray) -> void:
 		return
 
 	var cnp: CNetPacket = packet_codec.decode_packet(buffer)
+	cnp.packet_id = packet_id
 	var disconnect_codec: PacketCodecReference = PacketRegistry.bidi_disconnect_packet
 	if disconnect_codec != null and packet_id == disconnect_codec.id:
 		if multiplayer_api == null:
@@ -75,4 +76,6 @@ func _on_peer_packet(sender_peer_id: int, packet_data: PackedByteArray) -> void:
 		disconnect_packet_received.emit(sender_peer_id, (cnp as BiDiDisconnectPacket).disconnect_reason)
 		return
 	packet_received.emit(sender_peer_id, cnp)
-	PacketRegistry.get_packet_codec(packet_id).recieved.emit(sender_peer_id, cnp)
+	packet_codec.recieved.emit(sender_peer_id, cnp)
+	cnp.packet_recieved.emit(sender_peer_id)
+	cnp.handle(sender_peer_id)

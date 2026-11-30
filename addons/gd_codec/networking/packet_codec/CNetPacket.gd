@@ -1,7 +1,7 @@
 ## Represents an actual object that can be serialized and deserialized from a UDP/TCP [PacketCodec] buffer.
 ## Classes that extend from this must contain a static [constant CNetPacket.CODEC
 @abstract class_name CNetPacket extends Resource
-## Packet ID of the given instance.
+## Packet ID of the given instance. Note: Will only be set when recieved from another peer. Creating manually will NOT set this!
 var packet_id : int
 ## Returns whether a given CNetPacket is formatted correctly
 static func is_valid_packet_type(packet_type: Script, throw_error:bool = false) -> bool:
@@ -28,5 +28,8 @@ func _init() -> void:
 	assert(_codec != null, "%s.CODEC was null" % get_script().get_global_name())
 	assert(_codec != null and _codec.id != PacketRegistry.INVALID_PACKET_ID_HASH, "%s.CODEC was not registered, or hash is invalid!" % get_script().get_global_name())
 	self.packet_id = _codec.id
-func recieved():
+## Called when this packet has been recieved from a given peer
+func handle(peer:int):
 	pass
+## Emitted when this packet has been recieved from a given peer
+signal packet_recieved(peer:int)

@@ -9,5 +9,5 @@ var disconnect_reason : String = "Unknown Disconnect Reason"
 
 
 ## Constructs a disconnect packet with a supplied reason
-func _init(p_disconnect_reason:String) -> void:
+func _init(p_disconnect_reason:String = DEFAULT_DISCONNECT_REASON) -> void:
 	self.disconnect_reason = p_disconnect_reason

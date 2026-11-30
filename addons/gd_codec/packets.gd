@@ -3,8 +3,8 @@ extends Node
 static func _static_init() -> void:
 	assert(PacketRegistry.bidi_disconnect_packet != null)
 	assert(PacketRegistry.bidi_custom_packet != null)
+	assert(PacketRegistry.bidi_custom_with_objects_packet != null)
 # # Example of a packet:
-# # Note: CustomPacketType can be any other type, 
 #class CustomPacketType extends RefCounted:
 #	var text : String
 #	func _init(p_text : String) -> void:

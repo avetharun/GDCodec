@@ -25,5 +25,5 @@ static var bidi_custom_packet : PacketCodecReference = register(&":custom", BiDi
 ## Wrapper for Codec.VARIANT_WITH_OBJECTS[br]
 ## [color=red]Warning: this packet type is dangerous to use. Uncomment if you know what you're doing![/color]
 # Comment this out and uncomment the next line to enable this packet type
-static var bidi_custom_with_objects_packet : PacketCodecReference = register(&":custom_with_objects", EmptyCNetPacket.CODEC)
+static var bidi_custom_with_objects_packet : PacketCodecReference = register(&":custom_with_objects", InvalidCNetPacket.CODEC)
 #@onready var bidi_custom_with_objects_packet : PacketCodecReference = register(&":custom_with_objects", BiDiCustomWithObjectsPacket.CODEC)

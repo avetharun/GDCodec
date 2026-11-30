@@ -2,7 +2,7 @@
 ## but don't want any actual data to be used.
 class_name EmptyCNetPacket
 extends CNetPacket
-## Empty [PacketCodec]. Takes no parameters, and 
+## Empty [PacketCodec]. Takes no parameters
 static var CODEC : PacketCodec = PacketCodec.new([], EmptyCNetPacket)
 func _init() -> void:
-	push_warning("Initialized EmptyCNetPacket")
+	pass
